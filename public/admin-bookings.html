@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Inverter Home - Admin Dashboard</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f8;
+    color: #222;
+}
+
+.header {
+    background: #1976d2;
+    color: white;
+    padding: 18px;
+    text-align: center;
+}
+
+.header h1 {
+    margin: 0;
+}
+
+.container {
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+}
+
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(180px, 1fr));
+
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+
+    box-shadow:
+        0 3px 10px rgba(0,0,0,0.10);
+}
+
+.card h3 {
+    margin: 0 0 10px 0;
+    font-size: 16px;
+}
+
+.card .number {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.card .limit {
+    margin-top: 5px;
+    color: #666;
+}
+
+
+/* =========================
+   CONTROLS
+========================= */
+
+.controls {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+input {
+    padding: 10px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.refresh {
+    background: #1976d2;
+}
+
+.all {
+    background: #555;
+}
+
+.logout {
+    background: #333;
+    margin-left: auto;
+}
+
+.delete {
+    background: #d32f2f;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.status {
+    padding: 12px;
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+
+/* =========================
+   TABLE
+========================= */
+
+.table-container {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1000px;
+}
+
+th,
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background: #1976d2;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .logout {
+        margin-left: 0;
+    }
+
+    button,
+    input {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+    <h1>📊 Inverter Home Admin</h1>
+
+    <div>
+        Booking Dashboard
+    </div>
+
+</div>
+
+
+<div class="container">
+
+
+<!-- =========================
+     DASHBOARD
+========================= -->
+
+<div class="dashboard">
+
+
+    <div class="card">
+
+        <h3>📅 Selected Date</h3>
+
+        <div
+            class="number"
+            id="selectedDate">
+            -
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>📋 Total Bookings</h3>
+
+        <div
+            class="number"
+            id="totalBookings">
+            0
+        </div>
+
+        <div class="limit">
+            Daily Limit: 6
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>🧺 Washing Machine</h3>
+
+        <div
+            class="number"
+            id="washingCount">
+            0
+        </div>
+
+        <div class="limit">
+            Limit: 3
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>❄️ Refrigerator</h3>
+
+        <div
+            class="number"
+            id="refrigeratorCount">
+            0
+        </div>
+
+        <div class="limit">
+            Limit: 2
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>🚿 Hot Water</h3>
+
+        <div
+            class="number"
+            id="hotWaterCount">
+            0
+        </div>
+
+        <div class="limit">
+            Limit: 1
+        </div>
+
+    </div>
+
+
+    <div class="card">
+
+        <h3>🟢 Available</h3>
+
+        <div
+            class="number"
+            id="availableSlots">
+            6
+        </div>
+
+        <div class="limit">
+            Slots Remaining
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     CONTROLS
+========================= -->
+
+<div class="controls">
+
+
+    <label>
+        📅 Date:
+    </label>
+
+
+    <input
+        type="date"
+        id="filterDate"
+        onchange="filterByDate()"
+    >
+
+
+    <button
+        class="refresh"
+        onclick="loadBookings()">
+
+        🔄 Refresh
+
+    </button>
+
+
+    <button
+        class="all"
+        onclick="showAllBookings()">
+
+        📋 All Bookings
+
+    </button>
+
+
+    <button
+        class="logout"
+        onclick="logout()">
+
+        🚪 Logout
+
+    </button>
+
+
+</div>
+
+
+
+<!-- =========================
+     STATUS
+========================= -->
+
+<div
+    class="status"
+    id="status">
+
+    Loading bookings...
+
+</div>
+
+
+
+<!-- =========================
+     BOOKING TABLE
+========================= -->
+
+<div class="table-container">
+
+
+<table>
+
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Service</th>
+
+<th>Name</th>
+
+<th>Mobile</th>
+
+<th>Brand</th>
+
+<th>Model</th>
+
+<th>Address</th>
+
+<th>Booking Date</th>
+
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+
+<tbody
+    id="bookingTable">
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+// =================================
+// ALL BOOKINGS DATA
+// =================================
+
+let allBookings = [];
+
+let lastBookingCount = null;
+
+
+// =================================
+// LOAD BOOKINGS
+// =================================
+
+async function loadBookings() {
+
+
+    const status =
+        document.getElementById("status");
+
+
+    status.innerText =
+        "Loading bookings...";
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/api/admin/bookings"
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            status.innerText =
+                "Failed to load bookings.";
+
+            return;
+
+        }
+
+
+        allBookings =
+            data.bookings;
+
+// ==============================
+// NEW BOOKING ALERT
+// ==============================
+
+if (lastBookingCount !== null &&
+    data.bookings.length > lastBookingCount) {
+
+    const newBookings =
+        data.bookings.length - lastBookingCount;
+
+    const latest =
+        data.bookings[0];
+
+    alert(
+        "🔔 NEW BOOKING!\n\n" +
+        "Customer: " + latest.name + "\n" +
+        "Mobile: " + latest.mobile + "\n" +
+        "Service: " + latest.service + "\n" +
+        "Brand: " + latest.brand + "\n" +
+        "Model: " + latest.model + "\n" +
+        "Date: " + latest.booking_date
+    );
+}
+
+lastBookingCount =
+    data.bookings.length;
+
+
+        showAllBookings();
+
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(error);
+
+
+        status.innerText =
+            "Server connection error.";
+
+    }
+
+}
+
+
+
+// =================================
+// SHOW ALL BOOKINGS
+// =================================
+
+function showAllBookings() {
+
+
+    document.getElementById(
+        "filterDate"
+    ).value = "";
+
+
+    displayBookings(
+        allBookings
+    );
+
+
+    updateDashboard(
+        allBookings,
+        "All"
+    );
+
+}
+
+
+
+// =================================
+// FILTER BY DATE
+// =================================
+
+function filterByDate() {
+
+
+    const date =
+        document.getElementById(
+            "filterDate"
+        ).value;
+
+
+    if (!date) {
+
+        showAllBookings();
+
+        return;
+
+    }
+
+
+    const filtered =
+        allBookings.filter(
+            booking =>
+                booking.booking_date === date
+        );
+
+
+    displayBookings(
+        filtered
+    );
+
+
+    updateDashboard(
+        filtered,
+        date
+    );
+
+}
+
+
+
+// =================================
+// DISPLAY BOOKINGS
+// =================================
+
+function displayBookings(
+    bookings
+) {
+
+
+    const table =
+        document.getElementById(
+            "bookingTable"
+        );
+
+
+    table.innerHTML = "";
+
+
+    if (bookings.length === 0) {
+
+
+        table.innerHTML = `
+
+            <tr>
+
+                <td
+                    colspan="9"
+                    style="text-align:center">
+
+                    No bookings found.
+
+                </td>
+
+            </tr>
+
+        `;
+
+
+        return;
+
+    }
+
+
+    bookings.forEach(
+        booking => {
+
+
+            const row =
+                document.createElement(
+                    "tr"
+                );
+
+
+            row.innerHTML = `
+
+                <td>
+                    ${booking.id}
+                </td>
+
+                <td>
+                    ${booking.service}
+                </td>
+
+                <td>
+                    ${booking.name}
+                </td>
+
+                <td>
+                    ${booking.mobile}
+                </td>
+
+                <td>
+                    ${booking.brand}
+                </td>
+
+                <td>
+                    ${booking.model}
+                </td>
+
+                <td>
+                    ${booking.address}
+                </td>
+
+                <td>
+                    ${booking.booking_date}
+                </td>
+
+                <td>
+
+                    <button
+                        class="delete"
+                        onclick="
+                            deleteBooking(
+                                ${booking.id}
+                            )
+                        ">
+
+                        🗑 Delete
+
+                    </button>
+
+                </td>
+
+            `;
+
+
+            table.appendChild(
+                row
+            );
+
+        }
+    );
+
+}
+
+
+
+// =================================
+// UPDATE DASHBOARD
+// =================================
+
+function updateDashboard(
+    bookings,
+    selectedDate
+) {
+
+
+    document.getElementById(
+        "selectedDate"
+    ).innerText =
+        selectedDate;
+
+
+    const total =
+        bookings.length;
+
+
+    const washing =
+        bookings.filter(
+            b =>
+                b.service ===
+                "Washing Machine Repair"
+        ).length;
+
+
+    const refrigerator =
+        bookings.filter(
+            b =>
+                b.service ===
+                "Refrigerator Repair"
+        ).length;
+
+
+    const hotWater =
+        bookings.filter(
+            b =>
+                b.service ===
+                "Hot Water Service"
+        ).length;
+
+
+    const available =
+        Math.max(
+            6 - total,
+            0
+        );
+
+
+    document.getElementById(
+        "totalBookings"
+    ).innerText =
+        total;
+
+
+    document.getElementById(
+        "washingCount"
+    ).innerText =
+        washing;
+
+
+    document.getElementById(
+        "refrigeratorCount"
+    ).innerText =
+        refrigerator;
+
+
+    document.getElementById(
+        "hotWaterCount"
+    ).innerText =
+        hotWater;
+
+
+    document.getElementById(
+        "availableSlots"
+    ).innerText =
+        available;
+
+
+    document.getElementById(
+        "status"
+    ).innerText =
+        total +
+        " booking(s) found.";
+
+}
+
+
+
+// =================================
+// DELETE BOOKING
+// =================================
+
+async function deleteBooking(
+    id
+) {
+
+
+    const answer =
+        confirm(
+            "Delete this booking?"
+        );
+
+
+    if (!answer) {
+
+        return;
+
+    }
+
+
+    try {
+
+
+        const response =
+            await fetch(
+                "/api/admin/bookings/" +
+                id,
+                {
+
+                    method: "DELETE"
+
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (data.success) {
+
+
+            alert(
+                "Booking deleted successfully."
+            );
+
+
+            loadBookings();
+
+
+        }
+
+
+        else {
+
+
+            alert(
+                data.message ||
+                "Delete failed."
+            );
+
+        }
+
+
+    }
+
+
+    catch (error) {
+
+
+        console.error(error);
+
+
+        alert(
+            "Server connection error."
+        );
+
+    }
+
+}
+
+
+
+// =================================
+// LOGOUT
+// =================================
+
+function logout() {
+
+
+    window.location.href =
+        "admin.html";
+
+}
+
+
+
+// =================================
+// START
+// =================================
+
+loadBookings().then(() => {
+
+    const today =
+        new Date().toISOString().split("T")[0];
+
+    document.getElementById("filterDate").value = today;
+
+    filterByDate();
+
+});
+
+// Auto refresh every 10 seconds
+ setInterval(async () => {
+
+    await loadBookings();
+
+    const selectedDate =
+        document.getElementById("filterDate").value;
+
+    if (selectedDate) {
+        filterByDate();
+    }
+
+}, 10000);
+</script>
+
+
+</body>
+
+</html>

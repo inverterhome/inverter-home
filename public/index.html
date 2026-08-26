@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Inverter Home</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        /* =========================
+           NAVIGATION
+        ========================= */
+
+        nav {
+            background: #0f172a;
+            padding: 18px 8%;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav h2 {
+            color: #38bdf8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            color: #38bdf8;
+        }
+
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 550px;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            text-align: center;
+
+            padding: 40px 20px;
+
+            background:
+                linear-gradient(
+                    rgba(15, 23, 42, 0.8),
+                    rgba(15, 23, 42, 0.8)
+                ),
+                url("https://images.unsplash.com/photo-1626806787461-102c1bfaaea1?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+
+            padding: 14px 30px;
+
+            background: #38bdf8;
+            color: #0f172a;
+
+            border: none;
+            border-radius: 8px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #0ea5e9;
+        }
+
+
+        /* =========================
+           ABOUT
+        ========================= */
+
+        .about {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about p {
+            max-width: 800px;
+            margin: auto;
+
+            line-height: 1.7;
+            color: #555;
+        }
+
+
+        /* =========================
+           SERVICES
+        ========================= */
+
+        .services {
+            padding: 70px 8%;
+            background: #e2e8f0;
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .service-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            background: white;
+
+            width: 300px;
+
+            padding: 30px;
+
+            border-radius: 12px;
+
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+
+            transition: 0.3s;
+
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+
+            box-shadow:
+                0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-card .icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: #0284c7;
+            margin-bottom: 15px;
+        }
+
+        .service-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+
+        /* =========================
+           WHY US
+        ========================= */
+
+        .why-us {
+            padding: 70px 8%;
+            text-align: center;
+        }
+
+        .why-us h2 {
+            font-size: 36px;
+            margin-bottom: 40px;
+        }
+
+        .why-container {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .why-card {
+            width: 250px;
+
+            padding: 25px;
+
+            background: white;
+
+            border-radius: 10px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .why-card h3 {
+            margin: 15px 0;
+        }
+
+        .why-card p {
+            color: #666;
+        }
+
+
+        /* =========================
+           CONTACT
+        ========================= */
+
+        .contact {
+            padding: 70px 8%;
+
+            background: #0f172a;
+
+            color: white;
+
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .contact-info {
+            margin-bottom: 30px;
+        }
+
+        .contact-info p {
+            margin: 12px;
+            font-size: 18px;
+        }
+
+        .whatsapp {
+            background: #22c55e;
+            color: white;
+            margin-left: 10px;
+        }
+
+        .whatsapp:hover {
+            background: #16a34a;
+        }
+
+
+        /* =========================
+           BOOKING MODAL
+        ========================= */
+
+        .booking-modal {
+            display: none;
+
+            position: fixed;
+
+            z-index: 2000;
+
+            left: 0;
+            top: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0,0,0,0.7);
+
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+        }
+
+        .booking-box {
+            background: white;
+
+            width: 100%;
+            max-width: 500px;
+
+            max-height: 90vh;
+
+            overflow-y: auto;
+
+            padding: 30px;
+
+            border-radius: 15px;
+
+            position: relative;
+        }
+
+        .booking-box h2 {
+            text-align: center;
+
+            color: #0284c7;
+
+            margin-bottom: 20px;
+        }
+
+        .close {
+            position: absolute;
+
+            right: 20px;
+            top: 10px;
+
+            font-size: 32px;
+
+            cursor: pointer;
+
+            color: #555;
+        }
+
+        .close:hover {
+            color: red;
+        }
+
+        .booking-box label {
+            display: block;
+
+            margin-top: 12px;
+            margin-bottom: 6px;
+
+            font-weight: bold;
+        }
+
+        .booking-box input,
+        .booking-box textarea {
+            width: 100%;
+
+            padding: 12px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+        }
+
+        .booking-box textarea {
+            height: 90px;
+
+            resize: none;
+        }
+
+        .booking-box input:focus,
+        .booking-box textarea:focus {
+            outline: none;
+
+            border-color: #0284c7;
+        }
+
+
+        /* =========================
+           BOOKING INFO
+        ========================= */
+
+        .booking-info {
+            background: #eff6ff;
+
+            color: #1e40af;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+            text-align: center;
+
+            line-height: 1.6;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================
+           LIMIT MESSAGE
+        ========================= */
+
+        .limit-message {
+            display: none;
+
+            background: #fee2e2;
+
+            color: #b91c1c;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            margin-bottom: 15px;
+
+            text-align: center;
+
+            font-weight: bold;
+
+            line-height: 1.5;
+        }
+
+
+        /* =========================
+           BOOKING BUTTON
+        ========================= */
+
+        .booking-btn {
+            width: 100%;
+
+            margin-top: 20px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 8px;
+
+            background: #0284c7;
+
+            color: white;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        .booking-btn:hover {
+            background: #0369a1;
+        }
+
+        .booking-btn:disabled {
+            cursor: not-allowed;
+        }
+
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            background: #020617;
+
+            color: white;
+
+            text-align: center;
+
+            padding: 20px;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                gap: 12px;
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero p {
+                font-size: 17px;
+            }
+
+            .service-card {
+                width: 100%;
+                max-width: 350px;
+            }
+
+            .whatsapp {
+                margin-left: 0;
+                margin-top: 10px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+
+    <nav>
+
+        <h2>🔧 Inverter Home</h2>
+
+        <ul>
+
+            <li>
+                <a href="#home">Home</a>
+            </li>
+
+            <li>
+                <a href="#services">Services</a>
+            </li>
+
+            <li>
+                <a href="#about">About</a>
+            </li>
+
+            <li>
+                <a href="#contact">Contact</a>
+            </li>
+
+        </ul>
+
+    </nav>
+
+
+
+    <!-- =========================
+         HERO
+    ========================= -->
+
+    <section class="hero" id="home">
+
+        <div>
+
+            <h1>
+
+                Washing Machine &
+
+                <span>Refrigerator</span>
+
+                Repair
+
+            </h1>
+
+            <p>
+
+                Professional home appliance
+                repair and service.
+
+            </p>
+
+            <a href="#contact" class="btn">
+
+                Contact Us
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         ABOUT
+    ========================= -->
+
+    <section class="about" id="about">
+
+        <h2>About Us</h2>
+
+        <p>
+
+            We provide reliable and professional
+            repair services for washing machines,
+            refrigerators, hot water systems,
+            Auto A/C and CCTV cameras.
+
+            Our experienced technicians provide
+            fast, affordable and quality service
+            at your home.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =========================
+         SERVICES
+    ========================= -->
+
+    <section class="services" id="services">
+
+        <h2>Our Services</h2>
+
+        <div class="service-container">
+
+
+            <!-- WASHING MACHINE -->
+
+            <div
+                class="service-card"
+                onclick="openBooking('Washing Machine Repair')"
+            >
+
+                <div class="icon">
+                    🧺
+                </div>
+
+                <h3>
+                    Washing Machine Repair
+                </h3>
+
+                <p>
+
+                    Washing machine repair,
+                    water leakage, spinning
+                    problems and electrical faults.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- REFRIGERATOR -->
+
+            <div
+                class="service-card"
+                onclick="openBooking('Refrigerator Repair')"
+            >
+
+                <div class="icon">
+                    ❄️
+                </div>
+
+                <h3>
+                    Refrigerator Repair
+                </h3>
+
+                <p>
+
+                    Refrigerator cooling problems,
+                    compressor issues and
+                    electrical repairs.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- HOT WATER -->
+
+            <div
+                class="service-card"
+                onclick="openBooking('Hot Water Service')"
+            >
+
+                <div class="icon">
+                    🚿
+                </div>
+
+                <h3>
+                    Hot Water Service
+                </h3>
+
+                <p>
+
+                    Hot water system installation,
+                    repair and servicing.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- AUTO A/C -->
+
+            <div class="service-card">
+
+                <div class="icon">
+                    🚗
+                </div>
+
+                <h3>
+                    Auto A/C
+                </h3>
+
+                <p>
+
+                    Vehicle air conditioning repair,
+                    gas charging and A/C servicing.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- CCTV -->
+
+            <div class="service-card">
+
+                <div class="icon">
+                    📹
+                </div>
+
+                <h3>
+                    CCTV Camera
+                </h3>
+
+                <p>
+
+                    CCTV camera installation,
+                    maintenance and security
+                    system setup.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         WHY US
+    ========================= -->
+
+    <section class="why-us">
+
+        <h2>
+            Why Choose Us?
+        </h2>
+
+        <div class="why-container">
+
+
+            <div class="why-card">
+
+                <div style="font-size:45px;">
+                    👨‍🔧
+                </div>
+
+                <h3>
+                    Experienced Technicians
+                </h3>
+
+                <p>
+
+                    Skilled technicians with
+                    practical appliance repair
+                    experience.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="why-card">
+
+                <div style="font-size:45px;">
+                    ⚡
+                </div>
+
+                <h3>
+                    Fast Service
+                </h3>
+
+                <p>
+
+                    Quick response and convenient
+                    home service.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="why-card">
+
+                <div style="font-size:45px;">
+                    💰
+                </div>
+
+                <h3>
+                    Affordable Price
+                </h3>
+
+                <p>
+
+                    Quality repair service at
+                    reasonable prices.
+
+                </p>
+
+            </div>
+
+
+
+            <div class="why-card">
+
+                <div style="font-size:45px;">
+                    ⭐
+                </div>
+
+                <h3>
+                    Quality Service
+                </h3>
+
+                <p>
+
+                    Customer satisfaction is
+                    our priority.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CONTACT
+    ========================= -->
+
+    <section class="contact" id="contact">
+
+        <h2>
+            Contact Us
+        </h2>
+
+        <div class="contact-info">
+
+            <p>
+                📞 Phone: 072 268 9815
+            </p>
+
+            <p>
+                📱 WhatsApp: 072 268 9815
+            </p>
+
+            <p>
+                📍 Colombo, Sri Lanka
+            </p>
+
+            <p>
+                📧 Email: info@appliancecare.lk
+            </p>
+
+        </div>
+
+
+        <a
+            href="tel:0722689815"
+            class="btn"
+        >
+            📞 Call Now
+        </a>
+
+
+        <a
+            href="https://wa.me/94722689815"
+            class="btn whatsapp"
+            target="_blank"
+        >
+            💬 WhatsApp
+        </a>
+
+    </section>
+
+
+
+    <!-- =========================
+         BOOKING MODAL
+    ========================= -->
+
+    <div
+        id="bookingModal"
+        class="booking-modal"
+    >
+
+        <div class="booking-box">
+
+
+            <span
+                class="close"
+                onclick="closeBooking()"
+            >
+                &times;
+            </span>
+
+
+            <h2>
+                Book a Service
+            </h2>
+
+
+            <!-- AVAILABILITY -->
+
+            <div
+                id="bookingInfo"
+                class="booking-info"
+            >
+                Checking availability...
+            </div>
+
+
+            <!-- LIMIT MESSAGE -->
+
+            <div
+                id="limitMessage"
+                class="limit-message"
+            ></div>
+
+
+            <form id="bookingForm">
+
+
+                <!-- SERVICE -->
+
+                <label>
+                    Selected Service
+                </label>
+
+                <input
+                    type="text"
+                    id="service"
+                    readonly
+                >
+
+
+                <!-- NAME -->
+
+                <label>
+                    Name
+                </label>
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <!-- MOBILE -->
+
+                <label>
+                    Mobile Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="mobile"
+                    placeholder="Enter mobile number"
+                    pattern="[0-9]{9,15}"
+                    required
+                >
+
+
+                <!-- BRAND -->
+
+                <label>
+                    Brand
+                </label>
+
+                <input
+                    type="text"
+                    id="brand"
+                    placeholder="Eg: Samsung"
+                    required
+                >
+
+
+                <!-- MODEL -->
+
+                <label>
+                    Model
+                </label>
+
+                <input
+                    type="text"
+                    id="model"
+                    placeholder="Enter model"
+                    required
+                >
+
+
+                <!-- ADDRESS -->
+
+                <label>
+                    Address
+                </label>
+
+                <textarea
+                    id="address"
+                    placeholder="Enter your address"
+                    required
+                ></textarea>
+
+
+                <!-- DATE -->
+
+                <label>
+                    Preferred Date
+                </label>
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+
+                <!-- SUBMIT -->
+
+                <button
+                    type="submit"
+                    class="booking-btn"
+                    id="bookingSubmit"
+                >
+                    Confirm Booking
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         FOOTER
+    ========================= -->
+
+    <footer>
+
+        <p>
+
+            © 2026 Appliance Care.
+            All Rights Reserved.
+
+        </p>
+
+    </footer>
+
+
+
+    <!-- =========================
+         BACKEND CONNECTED JAVASCRIPT
+    ========================= -->
+
+   <script>
+
+    const bookingLimits = {
+
+        "Washing Machine Repair": 3,
+
+        "Refrigerator Repair": 2,
+
+        "Hot Water Service": 1
+
+    };
+
+
+    // ==============================
+    // GET TODAY
+    // ==============================
+
+    function getToday() {
+
+        const today = new Date();
+
+        const year =
+            today.getFullYear();
+
+        const month =
+            String(today.getMonth() + 1)
+            .padStart(2, "0");
+
+        const day =
+            String(today.getDate())
+            .padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+
+    }
+
+
+    // ==============================
+    // OPEN BOOKING
+    // ==============================
+
+    function openBooking(serviceName) {
+
+        document
+            .getElementById("bookingModal")
+            .style.display = "flex";
+
+
+        document
+            .getElementById("service")
+            .value = serviceName;
+
+
+        const dateInput =
+            document.getElementById("date");
+
+
+        dateInput.min =
+            getToday();
+
+
+        if (!dateInput.value) {
+
+            dateInput.value =
+                getToday();
+
+        }
+
+
+        updateAvailability();
+
+    }
+
+
+    // ==============================
+    // CLOSE BOOKING
+    // ==============================
+
+    function closeBooking() {
+
+        document
+            .getElementById("bookingModal")
+            .style.display = "none";
+
+    }
+
+
+    // ==============================
+    // CHECK AVAILABILITY
+    // ==============================
+
+    async function updateAvailability() {
+
+        const service =
+            document.getElementById("service").value;
+
+        const date =
+            document.getElementById("date").value;
+
+
+        if (!service || !date) {
+
+            return;
+
+        }
+
+
+        try {
+
+            const response =
+                await fetch(
+                    `/api/availability?date=${encodeURIComponent(date)}`
+                );
+
+
+            const data =
+                await response.json();
+
+
+            if (!data.success) {
+
+                return;
+
+            }
+
+
+            const serviceData =
+                data.services[service];
+
+
+            const info =
+                document.getElementById("bookingInfo");
+
+
+            const limitMessage =
+                document.getElementById("limitMessage");
+
+
+            const submitButton =
+                document.getElementById("bookingSubmit");
+
+
+            info.innerHTML =
+
+                `📅 ${date}<br>` +
+
+                `Service: ${serviceData.used}/${serviceData.limit} booked ` +
+
+                `| Remaining: ${serviceData.remaining}<br>` +
+
+                `All services: ${data.total.used}/6 booked`;
+
+
+
+            // ==========================
+            // SERVICE FULL
+            // ==========================
+
+            if (
+                serviceData.remaining <= 0
+            ) {
+
+                limitMessage.style.display =
+                    "block";
+
+
+                limitMessage.innerHTML =
+
+                    `❌ ${service} is fully booked for ${date}.`;
+
+
+                submitButton.disabled =
+                    true;
+
+
+                submitButton.style.opacity =
+                    "0.5";
+
+
+                return;
+
+            }
+
+
+
+            // ==========================
+            // TOTAL FULL
+            // ==========================
+
+            if (
+                data.total.remaining <= 0
+            ) {
+
+                limitMessage.style.display =
+                    "block";
+
+
+                limitMessage.innerHTML =
+
+                    `❌ All 6 bookings are full for ${date}.`;
+
+
+                submitButton.disabled =
+                    true;
+
+
+                submitButton.style.opacity =
+                    "0.5";
+
+
+                return;
+
+            }
+
+
+
+            // ==========================
+            // AVAILABLE
+            // ==========================
+
+            limitMessage.style.display =
+                "none";
+
+
+            submitButton.disabled =
+                false;
+
+
+            submitButton.style.opacity =
+                "1";
+
+
+        }
+
+        catch (error) {
+
+            console.error(error);
+
+            alert(
+                "Unable to check booking availability."
+            );
+
+        }
+
+    }
+
+
+    // ==============================
+    // DATE CHANGE
+    // ==============================
+
+    document
+        .getElementById("date")
+        .addEventListener(
+            "change",
+            updateAvailability
+        );
+
+
+
+    // ==============================
+    // SUBMIT BOOKING
+    // ==============================
+
+    document
+        .getElementById("bookingForm")
+        .addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const booking = {
+
+                    service:
+                        document
+                        .getElementById("service")
+                        .value,
+
+                    name:
+                        document
+                        .getElementById("name")
+                        .value,
+
+                    mobile:
+                        document
+                        .getElementById("mobile")
+                        .value,
+
+                    brand:
+                        document
+                        .getElementById("brand")
+                        .value,
+
+                    model:
+                        document
+                        .getElementById("model")
+                        .value,
+
+                    address:
+                        document
+                        .getElementById("address")
+                        .value,
+
+                    date:
+                        document
+                        .getElementById("date")
+                        .value
+
+                };
+
+
+                const button =
+                    document
+                    .getElementById("bookingSubmit");
+
+
+                button.disabled =
+                    true;
+
+
+                button.innerText =
+                    "Checking...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/bookings",
+                            {
+
+                                method: "POST",
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                                body:
+                                    JSON.stringify(booking)
+
+                            }
+                        );
+
+
+                    const data =
+                        await response.json();
+
+
+
+                    // ==========================
+                    // BOOKING FAILED
+                    // ==========================
+
+                    if (!response.ok) {
+
+                        alert(
+                            "❌ " +
+                            data.message
+                        );
+
+
+                        button.disabled =
+                            false;
+
+
+                        button.innerText =
+                            "Confirm Booking";
+
+
+                        updateAvailability();
+
+                        return;
+
+                    }
+
+
+
+                    // ==========================
+                    // BOOKING SUCCESS
+                    // ==========================
+
+                    alert(
+
+                        "✅ Booking Confirmed!\n\n" +
+
+                        "Booking ID: " +
+                        data.bookingId +
+
+                        "\nService: " +
+                        booking.service +
+
+                        "\nName: " +
+                        booking.name +
+
+                        "\nMobile: " +
+                        booking.mobile +
+
+                        "\nDate: " +
+                        booking.date
+
+                    );
+
+
+                    document
+                        .getElementById("bookingForm")
+                        .reset();
+
+
+                    closeBooking();
+
+
+                }
+
+                catch (error) {
+
+                    console.error(error);
+
+
+                    alert(
+                        "❌ Server error. Please try again."
+                    );
+
+                }
+
+
+                button.disabled =
+                    false;
+
+
+                button.innerText =
+                    "Confirm Booking";
+
+            }
+        );
+
+
+
+    // ==============================
+    // CLICK OUTSIDE MODAL
+    // ==============================
+
+    window.onclick = function(event) {
+
+        const modal =
+            document
+            .getElementById("bookingModal");
+
+
+        if (
+            event.target === modal
+        ) {
+
+            closeBooking();
+
+        }
+
+    };
+
+</script>
+
+
+</body>
+
+</html>
